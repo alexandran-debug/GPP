@@ -3,6 +3,7 @@ package cl.gpp.practicas.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +17,7 @@ import jakarta.validation.Valid;
  */
 @RestController
 @RequestMapping("/api/practicas/empresas")
+@PreAuthorize("hasRole('PROFESOR')")
 public class EmpresaController {
 
     private final EmpresaService empresaService;

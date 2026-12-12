@@ -60,4 +60,32 @@ void practicaInexistenteDebeResponder404() throws Exception {
     mockMvc.perform(get("/api/practicas/999999999"))
             .andExpect(status().isNotFound());
 }
+
+    @Test
+    @WithMockUser(username = "estudiante@gpp.cl", roles = "ESTUDIANTE")
+    void estudianteNoPuedeListarEmpresas() throws Exception {
+        mockMvc.perform(get("/api/practicas/empresas"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "estudiante@gpp.cl", roles = "ESTUDIANTE")
+    void estudianteNoPuedeListarJefesDirectos() throws Exception {
+        mockMvc.perform(get("/api/practicas/jefes-directos"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "profesor@gpp.cl", roles = "PROFESOR")
+    void profesorPuedeListarEmpresas() throws Exception {
+        mockMvc.perform(get("/api/practicas/empresas"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(username = "profesor@gpp.cl", roles = "PROFESOR")
+    void profesorPuedeListarJefesDirectos() throws Exception {
+        mockMvc.perform(get("/api/practicas/jefes-directos"))
+                .andExpect(status().isOk());
+    }
 }
