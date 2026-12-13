@@ -50,6 +50,7 @@ public class PracticaProfesionalController {
             Estudiante estudiante =
                     autorizacionService.obtenerEstudiante(authentication);
             practica.setEstudiante(estudiante);
+            practica.setEstado(cl.gpp.practicas.model.EstadoPractica.PENDIENTE);
         }
 
         Set<ConstraintViolation<PracticaProfesional>> errores =

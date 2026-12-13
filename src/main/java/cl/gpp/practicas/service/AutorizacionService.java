@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import cl.gpp.practicas.model.Estudiante;
 import cl.gpp.practicas.model.Profesor;
+import cl.gpp.practicas.model.Rol;
 import cl.gpp.practicas.model.Usuario;
 import cl.gpp.practicas.repository.EstudianteRepository;
 import cl.gpp.practicas.repository.ProfesorRepository;
@@ -37,7 +38,7 @@ public class AutorizacionService {
     public Estudiante obtenerEstudiante(Authentication authentication) {
         Usuario usuario = obtenerUsuario(authentication);
 
-        if (!(usuario.getPersona() instanceof Estudiante)) {
+        if (usuario.getRol() != Rol.ESTUDIANTE) {
             throw new IllegalArgumentException(
                     "La cuenta no está asociada a un estudiante.");
         }
@@ -50,7 +51,7 @@ public class AutorizacionService {
     public Profesor obtenerProfesor(Authentication authentication) {
         Usuario usuario = obtenerUsuario(authentication);
 
-        if (!(usuario.getPersona() instanceof Profesor)) {
+        if (usuario.getRol() != Rol.PROFESOR) {
             throw new IllegalArgumentException(
                     "La cuenta no está asociada a un profesor.");
         }
